@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriDirect AI | Direct Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="dashboard-body">
+
+    <header class="market-header-nav glass-card">
+        <div class="logo-section">
+            <h1 style="font-size: 1.5rem;">AgriDirect <span style="color: var(--accent-green);">AI</span></h1>
+        </div>
+
+        <nav class="market-central-nav">
+            <a href="index.html">Home</a>
+            <a href="#" class="active">Marketplace</a>
+            <a href="index.html">Dashboard</a>
+            <a href="#">AI Insights</a>
+        </nav>
+
+        <div class="market-actions">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search produce..." id="market-search">
+            </div>
+            <button class="filter-btn-glass"><i class="fas fa-sliders-h"></i> Filter</button>
+
+            <div class="profile-dropdown">
+                <select class="glass-select">
+                    <option>Farmer Account</option>
+                    <option>Buyer Account</option>
+                </select>
+            </div>
+            <button class="login-btn-market"><i class="fas fa-user-circle"></i> Login</button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="category-strip">
+            <button class="cat-btn active">All</button>
+            <button class="cat-btn">Vegetables</button>
+            <button class="cat-btn">Fruits</button>
+            <button class="cat-btn">Grains</button>
+            <button class="cat-btn">Pulses</button>
+            <button class="cat-btn">Spices</button>
+            <button class="cat-btn">Dairy</button>
+            <button class="cat-btn">Poultry</button>
+            <button class="cat-btn">Other</button>
+        </div>
+
+        <section class="manage-sales-section">
+            <div class="section-header">
+                <div>
+                    <h2>Manage Sales</h2>
+                    <p style="font-size: 0.8rem; color: #888;">Track listings, orders and logistics</p>
+                </div>
+                <button class="create-listing-btn"><i class="fas fa-plus"></i> Create Listing</button>
+            </div>
+
+            <div class="sales-overview-grid">
+                <div class="active-listings-col">
+                    <p class="label-small">ACTIVE LISTINGS</p>
+                    <div class="listing-mini-card glass-card">
+                        <img src="https://images.unsplash.com/photo-1594489428504-5c0c480a15fd?q=80&w=100&auto=format&fit=crop"
+                            alt="Wheat">
+                        <div class="mini-details">
+                            <strong>Organic Wheat</strong>
+                            <span>500 kg available</span>
+                            <span class="price-tag">₹2,150</span>
+                        </div>
+                        <span class="status-pill">Active</span>
+                    </div>
+                </div>
+
+                <div class="recent-orders-col">
+                    <p class="label-small">RECENT ORDERS</p>
+                    <div class="orders-table-container glass-card">
+                        <table class="orders-table">
+                            <thead>
+                                <tr>
+                                    <th>ORDER ID</th>
+                                    <th>ITEM</th>
+                                    <th>QTY</th>
+                                    <th>STATUS</th>
+                                    <th>TOTAL</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#ORD-9021</td>
+                                    <td>Basmati Rice</td>
+                                    <td>200 kg</td>
+                                    <td><span class="status-pending">Pending</span></td>
+                                    <td>₹8,400</td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-8945</td>
+                                    <td>Tomatoes</td>
+                                    <td>50 kg</td>
+                                    <td><span class="status-shipped">Shipped</span></td>
+                                    <td>₹1,500</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="view-all-link">View All Orders</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr style="border: 0.5px solid rgba(255,255,255,0.1); margin: 40px 0;">
+
+        <section class="browse-market">
+            <h2 style="margin-bottom: 20px;">Direct Marketplace</h2>
+            <div class="market-grid">
+                <div class="crop-card glass-card">
+                    <div class="crop-img-box"
+                        style="background-image: url('https://images.unsplash.com/photo-1518977676601-b53f02bad675?q=80&w=400&auto=format&fit=crop');">
+                        <span class="quality-badge">Excellent</span>
+                    </div>
+                    <div class="crop-body">
+                        <h4>ORGANIC POTATOES</h4>
+                        <p class="farmer-meta">👤 Gurpreet Singh</p>
+                        <div class="market-price-row">
+                            <div class="p-item"><span>PRICE</span><strong>₹18/kg</strong></div>
+                            <div class="p-item"><span>AVAIL</span><strong>1200 kg</strong></div>
+                        </div>
+                        <button class="place-order-btn">Place Order</button>
+                    </div>
+                </div>
+
+                <div class="crop-card glass-card">
+                    <div class="crop-img-box"
+                        style="background-image: url('https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?q=80&w=400&auto=format&fit=crop');">
+                        <span class="quality-badge" style="background: #ffcc00;">Good</span>
+                    </div>
+                    <div class="crop-body">
+                        <h4>FRESH CARROTS</h4>
+                        <p class="farmer-meta">👤 Maria Silva</p>
+                        <div class="market-price-row">
+                            <div class="p-item"><span>PRICE</span><strong>₹35/kg</strong></div>
+                            <div class="p-item"><span>AVAIL</span><strong>800 kg</strong></div>
+                        </div>
+                        <button class="place-order-btn">Place Order</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="logistics-banner glass-card">
+            <div class="logistics-info">
+                <h3>Request Logistics Support</h3>
+                <p>Connect with verified shipping partners to transport your harvest directly from the farm.</p>
+            </div>
+            <button class="logistics-btn">Connect Now</button>
+        </div>
+
+    </main>
+
+</body>
+
+</html>

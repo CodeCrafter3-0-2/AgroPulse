@@ -1,0 +1,929 @@
+/* --- THEME VARIABLES --- */
+:root {
+    --bg-color: #000000;
+    --container-bg: #111111;
+    --card-bg: #1a1a1a;
+    --text-main: #ffffff;
+    --text-dim: #888888;
+    --border-color: #222222;
+    --accent-green: #00ff88;
+}
+
+/* Dark Glassmorphism Effect */
+/* Dark Glassmorphism - Forced Update */
+/* 1. Deep Green-Blue Dark Gradient Background */
+/* 1. Agri-Tech Dark Green-Blue Gradient Background */
+body {
+    margin: 0;
+    padding: 0;
+    /* Is baar Green ko zyada dominant rakha hai */
+    background: radial-gradient(circle at 10% 20%, #062c1a 0%, #040d1a 45%, #02050a 100%),
+        linear-gradient(135deg, #0d3b2e 0%, #0a1f33 100%) !important;
+    background-attachment: fixed !important;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+}
+
+/* 2. Glassmorphism with Green Glow Border */
+.glass-card {
+    background: rgba(30, 250, 129, 0.107) !important;
+    backdrop-filter: blur(25px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(25px) saturate(180%) !important;
+
+    /* Neon Greenish border jo farming vibe dega */
+    border: 1px solid rgba(0, 255, 136, 0.192) !important;
+
+    border-radius: 25px !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6) !important;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 3. Hover Effect: Green Glow Increase */
+.glass-card:hover {
+    transform: translateY(-8px);
+    border: 1px solid rgba(0, 255, 136, 0.5) !important;
+    /* Glow badh jayega */
+    box-shadow: 0 20px 60px rgba(0, 255, 136, 0.15) !important;
+}
+
+/* 4. Dashboard Title & Icons Color */
+h1,
+h2,
+h3,
+.mic-icon {
+    color: #f6fffb !important;
+    /* Pure Spring Green */
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+/* Purane solid backgrounds hatane ke liye force */
+.weather-panel,
+.mandi-panel,
+.manual-btn,
+.dashboard-card {
+    background: transparent !important;
+}
+
+
+[data-theme="light"] {
+    --bg-color: #f0f2f5;
+    --container-bg: #ffffff;
+    --card-bg: #ffffff;
+    --text-main: #1a1a1a;
+    --text-dim: #555555;
+    --border-color: #dddddd;
+    --accent-green: #00a859;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top right, #1a1a2e, #16213e, #0f3460);
+    /* Deep Blue/Black Gradient */
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* --- HEADER --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    background: var(--accent-green);
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+header h1 {
+    font-size: 1.2rem;
+}
+
+header p {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.lang-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* --- MAIN CONTENT (TOP) --- */
+.dashboard-content {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.card,
+.irrigation-card,
+.mandi-panel,
+.chart-card,
+.advice-card,
+.sustainability-card,
+.weather-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+/* Colors stay colorful in both modes for stats */
+.stat-card-blue {
+    background: #1e262f !important;
+}
+
+.stat-card-brown {
+    background: #2a221b !important;
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    margin: 10px 0;
+}
+
+.card p {
+    font-size: 0.7rem;
+    color: #aaa;
+}
+
+/* Irrigation Controls */
+.irrigation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.irrigation-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.pump-status,
+.manual-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    flex: 1;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.manual-btn {
+    cursor: pointer;
+    color: var(--text-main);
+}
+
+.status-off {
+    color: #ff4d4d;
+    font-weight: bold;
+}
+
+/* Video */
+.video-container {
+    position: relative;
+    height: 100%;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.video-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.live-tag {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    
+    /* Glass Background */
+    background: rgba(255, 0, 0, 0.685) !important; /* Halka red glass tint */
+    backdrop-filter: blur(8px) saturate(150%);
+    -webkit-backdrop-filter: blur(8px);
+    
+    /* Border aur Padding */
+    border: 1px solid rgba(255, 77, 77, 0.3) !important;
+    padding: 6px 15px;
+    border-radius: 20px; /* Pill shape */
+    
+    /* Text Styling */
+    color: #f1e2e2 !important; /* Bright Red Text */
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    
+    /* Pulse Effect (Optional: Isse icon real live lagega) */
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 15px rgba(255, 0, 0, 0.2);
+}
+
+.live-tag::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background-color: #ff0303;
+    border-radius: 50%;
+    display: inline-block;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+
+.check-health-btn {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: var(--accent-green);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* --- BOTTOM GRID --- */
+.bottom-grid {
+    display: flex;
+    gap: 20px;
+}
+
+.mandi-panel {
+    flex: 1;
+}
+
+.middle-panel,
+.right-panel {
+    flex: 1.5;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.mandi-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.trend.up {
+    color: #00ff88;
+}
+
+.trend.down {
+    color: #ff4d4d;
+}
+
+.saving-box {
+    background: rgba(0, 255, 136, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.saving-box h4 {
+    font-size: 1.8rem;
+    color: var(--accent-green);
+}
+
+.weather-grid {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.day {
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+/* Toggle Switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 45px;
+    height: 22px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #444;
+    border-radius: 34px;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: .4s;
+}
+
+input:checked+.slider {
+    background-color: var(--accent-green);
+}
+
+input:checked+.slider:before {
+    transform: translateX(23px);
+}
+
+/* --- SPECIFIC GLASS CARDS FOR STATS --- */
+
+/* 1. Sirf stats-grid ke andar wale cards ko target karte hain */
+.stats-grid .card {
+    /* Transparent Glass Background */
+    background: rgba(255, 255, 255, 0.04) !important;
+    backdrop-filter: blur(15px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+
+    /* Green Glow Border */
+    border: 1px solid rgba(0, 255, 136, 0.2) !important;
+    border-radius: 20px !important;
+
+    /* Padding aur Alignment */
+    padding: 22px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    /* Pehle ki duplicate background-colors ko remove karne ke liye */
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Hover Effect sirf inhi cards par */
+.stats-grid .card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(0, 255, 136, 0.5) !important;
+    box-shadow: 0 8px 32px rgba(0, 255, 136, 0.15);
+}
+
+/* 2. Purani IDs (blue, brown, etc.) ke solid colors ko disable karna */
+.stat-card-blue,
+.stat-card-brown,
+.stat-card-green,
+.stat-card-yellow {
+    background-color: transparent !important;
+    /* Solid colors ko hata diya */
+}
+
+/* 3. Text aur Icons ko clean rakhne ke liye */
+.stats-grid .card .icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.stats-grid .card h2 {
+    font-size: 1.6rem;
+    margin: 5px 0;
+    color: white;
+}
+
+.stats-grid .card p {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+
+/* Weather UI Improvement */
+.weather-main-info {
+    display: flex;
+    justify-content: center;
+    padding: 15px 0;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wind-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.wind-icon-container {
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--accent-green);
+}
+
+#wind-arrow {
+    font-size: 18px;
+    color: var(--accent-green);
+    transition: transform 0.8s ease-in-out; /* Arrow smooth ghumega */
+}
+
+
+.wind-text strong { font-size: 1.2rem; }
+.wind-text span { font-size: 0.7rem; color: #888; letter-spacing: 1px; }
+
+/* marketplace code here */
+
+/* Marketplace Specific Styles */
+.market-header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.market-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+#sell-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+#sell-form input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 12px;
+    border-radius: 10px;
+    color: white;
+}
+
+.rate-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.listing-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-direction: row !important; /* Horizontally aligned */
+}
+
+.btn-primary {
+    background: var(--accent-green);
+    color: #000;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--accent-green);
+    color: var(--accent-green);
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Market Header Styling */
+.market-header-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    margin: 10px 20px;
+}
+
+.search-bar {
+    display: flex;
+    gap: 10px;
+    width: 40%;
+}
+
+.search-bar input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+/* Category Buttons */
+.category-strip {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.cat-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cat-btn.active, .cat-btn:hover {
+    background: var(--accent-green);
+    color: black;
+}
+
+/* Crop Card (Taking Idea from Screenshot) */
+.crop-card {
+    overflow: hidden;
+    padding: 0 !important;
+}
+
+.crop-img {
+    height: 180px;
+    background-size: cover;
+    position: relative;
+}
+
+.quality-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #00ff88;
+    color: black;
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.crop-details {
+    padding: 15px;
+}
+
+.price-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin: 10px 0;
+}
+
+/* --- MARKETPLACE PRO LAYOUT FIXES --- */
+
+/* 1. Header Navigation Fix */
+.market-header-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    margin: 20px;
+    gap: 20px;
+}
+
+.market-central-nav {
+    display: flex;
+    gap: 20px;
+}
+
+.market-central-nav a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.market-central-nav a.active, .market-central-nav a:hover {
+    color: var(--accent-green);
+}
+
+/* 2. Actions (Search & Login) Alignment */
+.market-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-container {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 5px 15px;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.search-container input {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 8px;
+    outline: none;
+}
+
+.glass-select {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.login-btn-market {
+    background: var(--accent-green);
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 3. Manage Sales & Orders */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 25px;
+}
+
+.sales-overview-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 30px;
+}
+
+.listing-mini-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px !important;
+    margin-top: 10px;
+}
+
+.listing-mini-card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+/* 4. Table Styling */
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.orders-table th {
+    text-align: left;
+    color: #888;
+    font-size: 0.7rem;
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.orders-table td {
+    padding: 15px 10px;
+    font-size: 0.85rem;
+}
+
+/* Status Badges */
+.status-pill, .status-pending, .status-shipped {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+.status-pending { background: rgba(255, 165, 0, 0.2); color: orange; }
+.status-shipped { background: rgba(0, 255, 136, 0.2); color: var(--accent-green); }
+
+/* 5. Marketplace Grid Fix */
+.market-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.crop-img-box {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.place-order-btn {
+    width: 100%;
+    background: var(--accent-green);
+    color: black;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+/* Market Header Internal Spacing */
+.market-header-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px !important;
+}
+
+.market-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Elements ke beech gap */
+}
+
+/* Search Box ko thoda clean karte hain */
+.search-container {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 30px !important; /* Rounded search bar */
+    padding: 2px 15px !important;
+}
+
+.manage-sales-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+/* Table rows mein gap dene ke liye */
+.orders-table {
+    border-spacing: 0 8px !important;
+    border-collapse: separate !important;
+}
+
+.orders-table tr {
+    background: rgba(255, 255, 255, 0.03);
+    transition: 0.3s;
+}
+
+.orders-table td {
+    padding: 12px !important;
+}
+
+.crop-img-box {
+    width: 100%;
+    height: 180px !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+}
+
+.crop-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%; /* Saare cards ek barabar height ke honge */
+}
+
+
+/* Manage Sales Layout Fix */
+.sales-overview-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr !important; /* Left column chota, Right bada */
+    gap: 40px !important; /* Dono ke beech bdia gap */
+    align-items: start;
+    margin-top: 20px;
+}
+
+/* Active Listing Card (Banana Card) Fix */
+.listing-mini-card {
+    width: 100%;
+    min-height: 100px;
+    padding: 20px !important;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 12px; /* Rows ke beech gap */
+}
+
+/* Specific Column Widths taaki text wrap na ho */
+.orders-table th, .orders-table td {
+    padding: 12px 15px !important;
+    text-align: left;
+    white-space: nowrap; /* Text ko ek hi line mein rakhega */
+}
+
+.orders-table th:nth-child(1) { width: 20%; } /* Order ID */
+.orders-table th:nth-child(2) { width: 30%; } /* Item */
+.orders-table th:nth-child(3) { width: 15%; } /* Qty */
+.orders-table th:nth-child(4) { width: 15%; } /* Status */
+.orders-table th:nth-child(5) { width: 20%; } /* Total */
+
+/* Container jiske andar table hai */
+.orders-table-container {
+    padding: 10px 20px !important;
+    overflow-x: auto; /* Agar screen choti ho toh scroll bar aa jaye, text bahaar na gire */
+}
+
+.create-listing-btn {
+    background: var(--accent-green) !important;
+    color: black !important;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}

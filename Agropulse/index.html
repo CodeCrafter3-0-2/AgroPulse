@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo-section">
+                <div class="logo-icon">🌱</div>
+                <div>
+                    <h1>Farm Analytics </h1>
+                    <p>AUTONOMOUS CROP HEALTH MONITORING</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <span id="theme-toggle" style="cursor: pointer; font-size: 20px;">☀️</span>
+                <button class="lang-btn" id="lang-toggle">A/文 Hindi</button>
+                <span class="mic-icon" id="voice-btn" style="cursor: pointer;">🎤</span>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <div class="stats-panel">
+                <div class="stats-grid">
+                    <div class="card stat-card-blue glass-card">
+                        <span class="icon">💧</span>
+                        <h2>82%</h2>
+                        <p>SOIL MOISTURE</p>
+                    </div>
+                    <div class="card stat-card-brown glass-card">
+                        <span class="icon">🌡️</span>
+                        <h2 id="live-temp">--°C</h2>
+                        <p>TEMPERATURE</p>
+                    </div>
+                    <div class="card stat-card-blue glass-card">
+                        <span class="icon">🌬️</span>
+                        <h2 id="live-humidity">--%</h2>
+                        <p>HUMIDITY</p>
+                    </div>
+                    <div class="card stat-card-brown glass-card">
+                        <span class="icon">🌧️</span>
+                        <h2 id="live-rain">Checking...</h2>
+                        <p>RAIN STATUS</p>
+                    </div>
+                </div>
+
+                <div class="irrigation-card glass-card">
+                    <div class="irrigation-header">
+                        <h3>⚡ Auto-Irrigation</h3>
+                        <label class="switch">
+                            <input type="checkbox" id="auto-pump-switch" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="irrigation-controls">
+                        <div class="pump-status">
+                            <p>PUMP STATUS</p>
+                            <span id="pump-text" class="status-off">OFF ●</span>
+                        </div>
+                        <button class="manual-btn" id="manual-override-btn">
+                            <p>MANUAL OVERRIDE</p>
+                            <strong>START</strong>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-panel">
+                <div class="video-container">
+                    <div class="live-tag">VIDEO STREAM</div>
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                        alt="Field View">
+                    <div class="video-footer">
+                        <button class="check-health-btn" id="check-health-btn">🌱 Check Health</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="bottom-grid">
+            <div class="mandi-panel glass-card">
+                <h3>📍 Mandi Live Rates (MSP 2025-26)</h3>
+
+                <div class="mandi-item">
+                    <div><strong>Wheat</strong><br><small id="rate-wheat">Fetching...</small></div>
+                    <span class="trend up">↗</span>
+                </div>
+
+                <div class="mandi-item">
+                    <div><strong>Potato</strong><br><small id="rate-potato">Fetching...</small></div>
+                    <span class="trend down">↘</span>
+                </div>
+
+                <div class="mandi-item">
+                    <div><strong>Tomato</strong><br><small id="rate-tomato">Fetching...</small></div>
+                    <span class="trend stable">−</span>
+                </div>
+
+                <div class="mandi-item">
+                    <div><strong>Rice</strong><br><small id="rate-rice">Fetching...</small></div>
+                    <span class="trend up">↗</span>
+                </div>
+            </div>
+
+            <div class="middle-panel">
+                <div class="chart-card glass-card">
+                    <h3>📅 Moisture History (7 Days)</h3>
+                    <div class="graph-placeholder">
+                        <div class="wave"></div>
+                    </div>
+                </div>
+                <div class="advice-card glass-card">
+                    <div class="advice-header">
+                        <h3>ⓘ Fertilizer Advice</h3>
+                        <span class="refresh-link" id="refresh-advice">Refresh</span>
+                    </div>
+                    <p id="advice-text">Click refresh to get AI-powered fertilizer suggestions based on current soil
+                        readings.</p>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="sustainability-card glass-card">
+                    <h3>⚡ Sustainability Calculator</h3>
+                    <div class="sus-row"><span>Total Area</span> <span>12.5 Acres</span></div>
+                    <div class="sus-row"><span>Sprayed Area</span> <span class="red-text">2.1 Acres</span></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div class="saving-box">
+                        <h4>450 <span>CHEMICAL SAVED</span></h4>
+                        <p>Liters of pesticides saved this season</p>
+                    </div>
+                </div>
+
+                <div class="weather-card glass-card">
+                    <h3>☁️ Weather Forecast</h3>
+
+                    <div class="weather-main-info"
+                        style="display: flex; align-items: center; justify-content: center; gap: 20px; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 10px;">
+                        <div class="wind-icon-container"
+                            style="width: 45px; height: 45px; background: rgba(255,255,255,0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid #00ff88;">
+                            <span id="wind-arrow"
+                                style="color: #00ff88; font-size: 20px; transition: transform 0.8s ease;">➤</span>
+                        </div>
+                        <div class="wind-text">
+                            <strong id="wind-speed" style="font-size: 1.2rem; display: block;">-- km/h</strong>
+                            <span id="wind-dir-text"
+                                style="font-size: 0.7rem; color: #888; letter-spacing: 1px; text-transform: uppercase;">Fetching...</span>
+                        </div>
+                    </div>
+
+                    <div class="weather-grid" id="forecast-container">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
